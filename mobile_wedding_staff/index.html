@@ -90,6 +90,15 @@
     color:#5a5f4f;
   }
 
+  /* Quick links */
+  .links{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .links .group{ grid-column:1 / -1; margin-top:6px; font-size:12px; font-weight:600; color:#5a5f4f; }
+  .links a{
+    display:block; padding:11px 8px; text-align:center; font-size:13px;
+    color:var(--forest); text-decoration:none; border:1px solid var(--line); border-radius:8px;
+  }
+  .links a.wide{ grid-column:1 / -1; background:var(--forest); border-color:var(--forest); color:#fff; }
+
   /* Contacts */
   .contacts{ list-style:none; }
   .contacts li{ border-bottom:1px solid var(--paper-soft); }
@@ -197,6 +206,20 @@
     <div class="time" id="clockTime">--:--:--</div>
     <div class="date" id="clockDate"></div>
   </div>
+
+  <section class="panel">
+    <h2>Quick Links</h2>
+    <div class="links">
+      <div class="group">Wedding Invitation</div>
+      <a href="https://changheon1.github.io/mobile_wedding_invitation/?lang=ko">KOR</a>
+      <a href="https://changheon1.github.io/mobile_wedding_invitation/?lang=en">ENG</a>
+      <div class="group">Wedding Program</div>
+      <a href="https://changheon1.github.io/mobile_wedding_invitation/mobile_wedding_program/?lang=ko">KOR</a>
+      <a href="https://changheon1.github.io/mobile_wedding_invitation/mobile_wedding_program/?lang=en">ENG</a>
+      <div class="group">English Interpretation</div>
+      <a class="wide" href="https://us06web.zoom.us/j/85865340227?pwd=gb4BfpzTamZxhsAVXx08Sb3UjZns5C.1" target="_blank" rel="noopener">Join Zoom</a>
+    </div>
+  </section>
 
   <section class="panel">
     <h2>Staff Contacts <small>(tap to call)</small></h2>
