@@ -179,7 +179,7 @@
     vertical-align:top;
     border-bottom:1px solid var(--paper-soft);
   }
-  .service td:nth-child(1){ width:30%; white-space:nowrap; }
+  .service td:nth-child(1){ width:8%; text-align:center; }
   .service td:nth-child(2){ width:26%; font-weight:600; color:var(--forest); }
   .service tr.active td{ background:var(--forest); color:#fff; font-weight:600; }
   .service tbody tr:last-child td{ border-bottom:none; }
@@ -201,11 +201,13 @@
   <section class="panel">
     <h2>Staff Contacts <small>(tap to call)</small></h2>
     <ul class="contacts">
-      <li><a href="tel:0420765589"><span class="name">Chris Chung</span><span class="num">0420 765 589</span></a></li>
-      <li><a href="tel:0493114665"><span class="name">Claire Lee</span><span class="num">0493 114 665</span></a></li>
-      <li><a href="tel:0468339247"><span class="name">Lydia Lee</span><span class="num">0468 339 247</span></a></li>
+      <li><a href="tel:0420765589"><span class="name">Chris Chung (Groom)</span><span class="num">0420 765 589</span></a></li>
+      <li><a href="tel:0493114665"><span class="name">Claire Lee (Bride)</span><span class="num">0493 114 665</span></a></li>
+      <li><a href="tel:0468339247"><span class="name">Lydia Lee (Organiser)</span><span class="num">0468 339 247</span></a></li>
       <li><a href="tel:0402199041"><span class="name">Minseok Jin</span><span class="num">0402 199 041</span></a></li>
       <li><a href="tel:0416250034"><span class="name">Sophie Ahn</span><span class="num">0416 250 034</span></a></li>
+      <li><a href="tel:0427269057"><span class="name">Jay Lee (Engineer)</span><span class="num">0427 269 057</span></a></li>
+      <li><a href="tel:0412931706"><span class="name">Saereem Ahn (Interpreter)</span><span class="num">0412 931 706</span></a></li>
     </ul>
   </section>
 
@@ -254,20 +256,20 @@
     <h2>Proposed Service Order <small>(about 60 min)</small></h2>
     <table class="service">
       <thead>
-        <tr><th>Time (est.)</th><th>Item</th><th>Details</th></tr>
+        <tr><th>#</th><th>Item</th><th>Details</th></tr>
       </thead>
       <tbody>
-        <tr><td>18:30 – 18:35</td><td>Bride's entrance</td><td>Enters with her father; groom waits at the front</td></tr>
-        <tr><td>18:35 – 18:40</td><td>Opening of the service</td><td>Greeting &amp; prayer (Pastor)</td></tr>
-        <tr><td>18:40 – 18:50</td><td>Worship</td><td>Worship leading &amp; congregational singing (Evangelist Sophie)</td></tr>
-        <tr><td>18:50 – 19:10</td><td>Message</td><td>Sermon (about 20 min)</td></tr>
-        <tr><td>19:10 – 19:20</td><td>Wedding vows &amp; exchange of rings</td><td>Reading of vows &amp; ring exchange</td></tr>
-        <tr><td>19:20 – 19:25</td><td>Declaration of marriage</td><td>Declaration as husband and wife (Pastor)</td></tr>
-        <tr><td>19:25 – 19:28</td><td>Bow to both parents</td><td>Greeting by the groom &amp; bride</td></tr>
-        <tr><td>19:28 – 19:32</td><td>Worship</td><td>One song of blessing</td></tr>
-        <tr><td>19:32 – 19:34</td><td>Benediction</td><td>Closing prayer (Pastor)</td></tr>
-        <tr><td>19:34 – 19:38</td><td>Wedding song</td><td>Deacon Minseok</td></tr>
-        <tr><td>19:38 – 19:40</td><td>Groom &amp; bride exit</td><td>Exit &amp; guidance</td></tr>
+        <tr data-time="18:30 – 18:35"><td>1</td><td>Bride's entrance</td><td>Enters with her father; groom waits at the front</td></tr>
+        <tr data-time="18:35 – 18:40"><td>2</td><td>Opening of the service</td><td>Greeting &amp; prayer (Pastor)</td></tr>
+        <tr data-time="18:40 – 18:50"><td>3</td><td>Worship</td><td>Worship leading &amp; congregational singing (Evangelist Sophie)</td></tr>
+        <tr data-time="18:50 – 19:10"><td>4</td><td>Message</td><td>Sermon (about 20 min)</td></tr>
+        <tr data-time="19:10 – 19:20"><td>5</td><td>Wedding vows &amp; exchange of rings</td><td>Reading of vows &amp; ring exchange</td></tr>
+        <tr data-time="19:20 – 19:25"><td>6</td><td>Declaration of marriage</td><td>Declaration as husband and wife (Pastor)</td></tr>
+        <tr data-time="19:25 – 19:28"><td>7</td><td>Bow to both parents</td><td>Greeting by the groom &amp; bride</td></tr>
+        <tr data-time="19:28 – 19:32"><td>8</td><td>Worship</td><td>One song of blessing</td></tr>
+        <tr data-time="19:32 – 19:34"><td>9</td><td>Benediction</td><td>Closing prayer (Pastor)</td></tr>
+        <tr data-time="19:34 – 19:44"><td>10</td><td>Group photo</td><td>Group photo after the benediction (10 min)</td></tr>
+        <tr data-time="19:44 – 20:30"><td>11</td><td>Dinner</td><td>Dinner for those who have had their photo taken</td></tr>
       </tbody>
     </table>
   </section>
@@ -303,7 +305,7 @@
 
   const groups = [
     parseSlots([...document.querySelectorAll('.timeline li')], r => r.querySelector('.time').textContent),
-    parseSlots([...document.querySelectorAll('.service tbody tr')], r => r.cells[0].textContent)
+    parseSlots([...document.querySelectorAll('.service tbody tr')], r => r.dataset.time)
   ];
 
   function tick(){
