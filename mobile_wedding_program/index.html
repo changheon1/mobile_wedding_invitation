@@ -461,6 +461,7 @@
   document.querySelectorAll('[data-lang-btn]').forEach(btn=>{
     btn.addEventListener('click', ()=> applyLanguage(btn.dataset.langBtn));
   });
+  applyLanguage(new URLSearchParams(location.search).get('lang'));
 
   const navButtons = document.querySelectorAll('#bottomNav button');
   navButtons.forEach(btn=>{

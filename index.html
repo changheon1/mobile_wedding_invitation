@@ -596,46 +596,26 @@
   }
 
   /* ---------- rsvp ---------- */
-  form.rsvp{ margin-top:10px; display:flex; flex-direction:column; gap:16px; }
-  .field label{
-    display:block; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#8b8574; margin-bottom:6px;
-  }
-  .field input[type=text], .field input[type=tel], .field textarea, .field select{
-    width:100%; border:none; border-bottom:1px solid var(--line);
-    background:transparent; padding:8px 2px; font-family:'ChosunGu'; font-size:14px; color:var(--ink);
-  }
-  .field input:focus, .field textarea:focus, .field select:focus{ outline:none; border-bottom-color:var(--forest); }
-  .field-note{ margin-top:6px; font-size:11px; color:#8b8574; }
-  .guest-fields{ display:flex; flex-direction:column; gap:16px; }
-  .toggle-row{ display:flex; gap:10px; }
-  .toggle-row button{
-    flex:1; padding:11px 4px; font-size:12px; letter-spacing:.06em;
-    border:1px solid var(--line); background:var(--white); color:var(--ink); cursor:pointer;
-  }
-  .toggle-row button.active{ background:var(--forest); border-color:var(--forest); color:#fff; }
+  /* ---------- rsvp closed ---------- */
   .submit-btn{
+    display:block; text-align:center; text-decoration:none;
     margin-top:6px; padding:14px; background:var(--forest); color:#fff; border:none;
     font-size:12px; letter-spacing:.18em; text-transform:uppercase; cursor:pointer;
   }
   .submit-btn:hover{ background:var(--forest-dark); }
-  .rsvp-thanks{
-    display:none; text-align:center; padding:20px; border:1px dashed var(--line); font-size:13px; color:var(--forest); margin-top:14px;
+  .rsvp-launch{ width:100%; margin-top:18px; }
+  .rsvp-closed-copy{
+    margin-top:10px; text-align:center; font-size:13px; line-height:1.8; color:#575d4d;
   }
-  .rsvp-thanks.show{ display:block; }
-  .rsvp-launch{ width:100%; }
-  .rsvp-countdown{
-    margin-top:12px;
-    text-align:center;
-    font-size:12px;
-    color:#5a5f4f;
-    letter-spacing:.04em;
+  .contact-list{ margin-top:16px; border-top:1px solid var(--line); }
+  .contact-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 2px; border-bottom:1px solid var(--line); font-size:13px; color:#5a5f4f;
   }
-  .rsvp-countdown .value{
-    display:block;
-    margin-top:4px;
-    font-size:14px;
-    color:var(--forest-dark);
-    font-weight:600;
+  .contact-row a{ color:var(--forest-dark); font-weight:600; text-decoration:none; letter-spacing:.04em; }
+  .zoom-link{
+    display:inline-block; margin-top:8px; color:var(--forest-dark); font-weight:600;
+    text-decoration:underline; word-break:break-word;
   }
   .rsvp-notice-modal{
     position:fixed;
@@ -769,43 +749,6 @@
     box-shadow:0 8px 20px rgba(0,0,0,.10);
   }
   .info-panel p{ margin-top:22px; font-family:'Modu','ChosunGu',sans-serif; font-size:15px; line-height:1.9; color:#454b3d; }
-
-  .rsvp-modal{
-    position:fixed;
-    inset:0;
-    z-index:130;
-    display:none;
-    align-items:flex-start;
-    justify-content:center;
-    background:rgba(0,0,0,.74);
-    padding:0;
-  }
-  .rsvp-modal.open{ display:flex; }
-  .rsvp-modal-panel{
-    width:100%;
-    max-width:var(--max);
-    height:100%;
-    background:var(--paper);
-    overflow-y:auto;
-    -webkit-overflow-scrolling:touch;
-    overscroll-behavior:contain;
-    position:relative;
-  }
-  .rsvp-modal-close{
-    position:sticky;
-    top:0;
-    margin-left:auto;
-    display:block;
-    width:46px;
-    height:46px;
-    border:none;
-    background:rgba(255,255,255,.82);
-    color:var(--ink);
-    font-size:30px;
-    line-height:1;
-    cursor:pointer;
-    z-index:2;
-  }
 
   /* ---------- gift / accounts ---------- */
   .accordion{ margin-top:8px; border-top:1px solid var(--line); }
@@ -1092,10 +1035,18 @@
 
   <!-- RSVP -->
   <section class="reveal">
-    <div class="eyebrow" data-i18n="kindlyReply">Kindly Reply</div>
-    <h2 class="headline" data-i18n="rsvpTitle">RSVP</h2>
-    <button type="button" class="submit-btn rsvp-launch" id="openRsvpModal" data-i18n="confirmRsvp">Confirm RSVP</button>
-    <p class="rsvp-countdown"><span data-i18n="rsvpCountdown">RSVP closes in</span><span class="value" id="rsvpCountdownValue">00d 00h 00m 00s</span></p>
+    <div class="eyebrow" data-i18n="rsvpClosedEyebrow">RSVP Closed</div>
+    <h2 class="headline" data-i18n="rsvpClosedHeadline">Wish to Attend?</h2>
+    <p class="rsvp-closed-copy" data-i18n-html="rsvpClosedCopy">The RSVP period has ended.<br>If you would like to join us, please contact us directly.</p>
+    <div class="contact-list">
+      <div class="contact-row"><span data-i18n="groomAccount">Groom — Chris Chung</span><a href="tel:0420765589">0420 765 589</a></div>
+      <div class="contact-row"><span data-i18n="brideAccount">Bride — Claire Lee</span><a href="tel:0493114665">0493 114 665</a></div>
+    </div>
+    <a class="submit-btn rsvp-launch" href="mobile_wedding_program/index.html" data-i18n="viewProgram">View Wedding Program</a>
+    <div class="translation-note en-only">
+      <span data-i18n-html="translationNote">Live English translation of the service will be provided.<br>Please bring earphones and connect via Zoom to listen.</span>
+      <a class="zoom-link" href="https://us06web.zoom.us/j/85865340227?pwd=gb4BfpzTamZxhsAVXx08Sb3UjZns5C.1" target="_blank" rel="noopener" data-i18n="joinZoom">Join Zoom for English interpretation</a>
+    </div>
   </section>
 
   <div class="divider reveal">
@@ -1189,73 +1140,15 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
 <div class="rsvp-notice-modal" id="rsvpNoticeModal" aria-hidden="true">
   <div class="rsvp-notice">
     <button type="button" class="rsvp-notice-x" id="closeRsvpNoticeX" aria-label="Close">&times;</button>
-    <h3 class="rsvp-notice-title" data-i18n="rsvpNoticeTitle">참석 여부 전달</h3>
-    <p class="rsvp-notice-copy" data-i18n-html="rsvpNoticeCopy">소중한 시간을 내어 결혼식에<br>참석해주시는 모든 분들께 감사드립니다.<br>예식이 지정좌석제로 진행되오니,<br>참석 여부를 회신해 주시면 더욱 감사하겠습니다.</p>
-    <p class="translation-note en-only" data-i18n-html="translationNote">Live English translation of the service will be provided.<br>Please bring earphones and connect via Zoom to listen.</p>
+    <h3 class="rsvp-notice-title" data-i18n="rsvpNoticeTitle">RSVP 마감 안내</h3>
+    <p class="rsvp-notice-copy" data-i18n-html="rsvpNoticeCopy">RSVP 접수가 마감되었습니다.<br>참석을 원하시는 분은 저희에게 직접 연락 부탁드립니다.</p>
     <p class="rsvp-notice-em" data-i18n-html="rsvpNoticeMeta"><strong>신랑 정창헌, 신부 이채현</strong><br>2026년 12월 21일 월요일 오후 6시 00분<br><strong>Novotel Melbourne Glen Waverley</strong></p>
-    <button type="button" class="submit-btn rsvp-notice-confirm" id="confirmRsvpNotice" data-i18n="confirmRsvp">참석 여부 전달</button>
+    <div class="translation-note en-only">
+      <span data-i18n-html="translationNote">Live English translation of the service will be provided.<br>Please bring earphones and connect via Zoom to listen.</span>
+      <a class="zoom-link" href="https://us06web.zoom.us/j/85865340227?pwd=gb4BfpzTamZxhsAVXx08Sb3UjZns5C.1" target="_blank" rel="noopener" data-i18n="joinZoom">Join Zoom for English interpretation</a>
+    </div>
+    <a class="submit-btn rsvp-notice-confirm" href="mobile_wedding_program/index.html" data-i18n="viewProgram">예식 프로그램 보기</a>
     <button type="button" class="rsvp-notice-close-day" id="dismissRsvpNoticeToday" data-i18n="hideToday">오늘하루 보지않기</button>
-  </div>
-</div>
-
-<div class="rsvp-modal" id="rsvpModal" aria-hidden="true">
-  <div class="rsvp-modal-panel">
-    <button type="button" class="rsvp-modal-close" id="closeRsvpModal" aria-label="Close RSVP">&times;</button>
-    <section style="padding-top:36px;">
-      <div class="eyebrow" data-i18n="kindlyReply">Kindly Reply</div>
-      <h2 class="headline" data-i18n="rsvpTitle">RSVP</h2>
-      <form class="rsvp" id="rsvpForm">
-        <input type="hidden" name="form_type" value="RSVP">
-        <input type="hidden" id="rsvpAttend" name="attending" value="yes">
-        <div class="field">
-          <label data-i18n="guestSide">Which side are you a guest of?</label>
-          <div class="toggle-row">
-            <button type="button" id="sideGroomBtn" class="active" data-side="groom" data-i18n="groomSide">Groom's Side</button>
-            <button type="button" id="sideBrideBtn" data-side="bride" data-i18n="brideSide">Bride's Side</button>
-          </div>
-          <input type="hidden" id="rsvpSide" name="guest_side" value="groom">
-        </div>
-        <div class="field">
-          <label data-i18n="fullName">Full Name</label>
-          <input type="text" id="rsvpName" name="full_name" required>
-        </div>
-        <div class="field">
-          <label data-i18n="phoneNumber">Phone Number</label>
-          <input type="tel" id="rsvpPhone" name="phone_number" required>
-        </div>
-        <div class="field">
-          <label data-i18n="attending">Attending?</label>
-          <div class="toggle-row" id="attendToggle">
-            <button type="button" data-val="yes" class="active" data-i18n="accept">Joyfully Accept</button>
-            <button type="button" data-val="no" data-i18n="decline">Regretfully Decline</button>
-          </div>
-        </div>
-        <div class="field" id="rsvpGuestCountField">
-          <label data-i18n="guestCount">Number of Guests</label>
-          <select id="rsvpGuests" name="guest_count">
-            <option value="0">0</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-          </select>
-          <div class="field-note" data-i18n="upToFour">Up to 4 guests.</div>
-          <div class="field-note" data-i18n="babyChairNote">Parents with infants, please bring your own baby chair if you have one.</div>
-        </div>
-        <div class="guest-fields" id="guestFields"></div>
-        <div class="field" id="rsvpDietaryField">
-          <label data-i18n="dietaryLabel">Dietary Requirements (optional)</label>
-          <input type="text" id="rsvpDietary" name="dietary_requirements" data-i18n-placeholder="dietaryPlaceholder">
-        </div>
-        <div class="field">
-          <label data-i18n="messageOptional">Message (optional)</label>
-          <textarea id="rsvpMsg" name="message" rows="3"></textarea>
-        </div>
-        <div class="translation-note en-only" data-i18n-html="translationNote">Live English translation of the service will be provided.<br>Please bring earphones and connect via Zoom to listen.</div>
-        <button type="submit" class="submit-btn" data-i18n="sendRsvp">Send RSVP</button>
-      </form>
-      <div class="rsvp-thanks" id="rsvpThanks" data-i18n="rsvpThanks">Thank you — your response has been recorded.</div>
-    </section>
   </div>
 </div>
 
@@ -1321,36 +1214,16 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
       carParkInfo: 'Library Car Park — 293 Springvale Rd, Glen Waverley VIC 3150\nBogong Ave Car Park — 5 Bogong Ave, Glen Waverley VIC 3150',
       publicTransportInfo: 'Train: Take the Glen Waverley line to the last stop, Glen Waverley Station (about 40 min from Flinders Street Station).\nFrom the station, it\'s about a 20 min walk to the hotel, or a short 5 min taxi/rideshare ride.\nBus: Local buses running along Springvale Rd also stop near the hotel.',
       copied: 'Copied!',
-      kindlyReply: 'Kindly Reply',
-      rsvpTitle: 'RSVP',
-      confirmRsvp: 'Confirm RSVP',
-      rsvpCountdown: 'RSVP closes in',
-      rsvpCountdownEnded: 'RSVP period has ended.',
-      rsvpNoticeTitle: 'RSVP Confirmation',
-      rsvpNoticeCopy: 'Thank you for taking the time to join our wedding.<br>As the ceremony will have reserved seating,<br>please send your attendance response so we can prepare with care.',
+      rsvpClosedEyebrow: 'RSVP Closed',
+      rsvpClosedHeadline: 'Wish to Attend?',
+      rsvpClosedCopy: 'The RSVP period has ended.<br>If you would like to join us, please contact us directly.',
+      viewProgram: 'View Wedding Program',
+      joinZoom: 'Join Zoom for English interpretation',
+      rsvpNoticeTitle: 'RSVP Closed',
+      rsvpNoticeCopy: 'The RSVP period has ended.<br>If you would like to join us, please contact us directly.',
       rsvpNoticeMeta: '<strong>Groom Chris Chung, Bride Claire Lee</strong><br>Monday, December 21, 2026 · 6:00 PM<br><strong>Novotel Melbourne Glen Waverley</strong>',
       hideToday: 'Do not show today',
-      guestSide: 'Which side are you a guest of?',
-      groomSide: "Groom's Side",
-      brideSide: "Bride's Side",
-      phoneNumber: 'Phone Number',
-      fullName: 'Full Name',
-      attending: 'Attending?',
-      accept: 'Joyfully Accept',
-      decline: 'Regretfully Decline',
-      guestCount: 'Number of Guests',
-      upToFour: 'Up to 4 guests.',
-      babyChairNote: 'Parents with infants, please bring your own baby chair if you have one.',
       translationNote: 'Live English translation of the service will be provided.<br>Please bring earphones and connect via Zoom to listen.',
-      dietaryLabel: 'Dietary Requirements (optional)',
-      dietaryPlaceholder: 'e.g. vegetarian, gluten-free, allergies...',
-      guestNameLabel: 'Guest {n} - Full Name',
-      messageOptional: 'Message (optional)',
-      sendRsvp: 'Send RSVP',
-      sendRsvpLoading: 'Sending...',
-      rsvpThanks: 'Thank you — your response has been recorded.',
-      rsvpSubmitSuccess: 'Thank you - your RSVP has been submitted.',
-      rsvpSubmitError: 'Sorry, we could not send your RSVP right now. Please try again.',
       withLove: 'With Love',
       giftRegistry: 'Gift Registry',
       giftIntro: "Your presence on our special day is the greatest gift of all. For those who wish to contribute to our future together, our bank details are included below.",
@@ -1441,35 +1314,14 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
       carParkInfo: '도서관 주차장 — 293 Springvale Rd, Glen Waverley VIC 3150\n보공 애비뉴 주차장 — 5 Bogong Ave, Glen Waverley VIC 3150',
       publicTransportInfo: '기차: Glen Waverley 노선을 타고 종점인 Glen Waverley역에서 하차하세요 (Flinders Street역에서 약 40분 소요).\n역에서 호텔까지는 도보로 약 20분, 택시/차량 호출 서비스로는 약 5분 거리입니다.\n버스: Springvale Rd를 지나는 로컬 버스도 호텔 근처에 정차합니다.',
       copied: '복사됨!',
-      kindlyReply: '참석 여부 회신',
-      rsvpTitle: 'RSVP',
-      confirmRsvp: '참석 여부 전달',
-      rsvpCountdown: 'RSVP 마감까지',
-      rsvpCountdownEnded: 'RSVP 접수가 마감되었습니다.',
-      rsvpNoticeTitle: '참석 여부 전달',
-      rsvpNoticeCopy: '소중한 시간을 내어 결혼식에<br>참석해주시는 모든 분들께 감사드립니다.<br>예식이 지정좌석제로 진행되오니,<br>참석 여부를 회신해 주시면 더욱 감사하겠습니다.',
+      rsvpClosedEyebrow: 'RSVP 마감',
+      rsvpClosedHeadline: '참석을 원하시나요?',
+      rsvpClosedCopy: 'RSVP 접수가 마감되었습니다.<br>참석을 원하시는 분은 저희에게 직접 연락 부탁드립니다.',
+      viewProgram: '예식 프로그램 보기',
+      rsvpNoticeTitle: 'RSVP 마감 안내',
+      rsvpNoticeCopy: 'RSVP 접수가 마감되었습니다.<br>참석을 원하시는 분은 저희에게 직접 연락 부탁드립니다.',
       rsvpNoticeMeta: '<strong>신랑 정창헌, 신부 이채현</strong><br>2026년 12월 21일 월요일 오후 6시 00분<br><strong>Novotel Melbourne Glen Waverley</strong>',
       hideToday: '오늘하루 보지않기',
-      guestSide: '어느 측 하객이신가요?',
-      groomSide: '신랑 측',
-      brideSide: '신부 측',
-      phoneNumber: '연락처',
-      fullName: '성함',
-      attending: '참석하시나요?',
-      accept: '기쁘게 참석합니다',
-      decline: '아쉽게 불참합니다',
-      guestCount: '동반 인원',
-      upToFour: '최대 4명까지 가능합니다.',
-      babyChairNote: '아기와 함께 오시는 부모님께서는 보유하신 아기의자가 있으시다면 직접 지참해주시기 바랍니다.',
-      dietaryLabel: '식이 요구사항 (선택)',
-      dietaryPlaceholder: '예: 채식, 글루텐프리, 알레르기 등...',
-      guestNameLabel: '동반 {n} - 성함',
-      messageOptional: '메시지 (선택)',
-      sendRsvp: 'RSVP 보내기',
-      sendRsvpLoading: '전송 중...',
-      rsvpThanks: '감사합니다 — 응답이 기록되었습니다.',
-      rsvpSubmitSuccess: '감사합니다. RSVP가 전송되었습니다.',
-      rsvpSubmitError: '죄송합니다. 지금은 RSVP를 보낼 수 없습니다. 다시 시도해 주세요.',
       withLove: '마음을 담아',
       giftRegistry: '축의 안내',
       giftIntro: '참석해 주시는 것만으로도 큰 선물입니다.<br>마음을 전하고 싶으신 분들을 위해 계좌 정보를 안내드립니다.',
@@ -1517,6 +1369,9 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
     currentLanguage = lang === 'ko' ? 'ko' : 'en';
     document.title = t('pageTitle');
     document.documentElement.lang = currentLanguage;
+    document.querySelectorAll('a[href^="mobile_wedding_program/"]').forEach(a=>{
+      a.href = `mobile_wedding_program/index.html?lang=${currentLanguage}`;
+    });
 
     document.querySelectorAll('[data-lang-btn]').forEach(btn=>{
       btn.classList.toggle('active', btn.dataset.langBtn === currentLanguage);
@@ -1543,18 +1398,13 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
   document.querySelectorAll('[data-lang-btn]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       applyLanguage(btn.dataset.langBtn);
-      renderGuestFields();
       renderGuestbook();
     });
   });
 
   const introOverlay = document.getElementById('introOverlay');
   const rsvpNoticeModal = document.getElementById('rsvpNoticeModal');
-  const rsvpModal = document.getElementById('rsvpModal');
-  const openRsvpModalBtn = document.getElementById('openRsvpModal');
-  const confirmRsvpNoticeBtn = document.getElementById('confirmRsvpNotice');
   const dismissRsvpNoticeTodayBtn = document.getElementById('dismissRsvpNoticeToday');
-  const closeRsvpModalBtn = document.getElementById('closeRsvpModal');
   const directionsModal = document.getElementById('directionsModal');
   const openDirectionsModalBtn = document.getElementById('openDirectionsModal');
   const closeDirectionsModalBtn = document.getElementById('closeDirectionsModal');
@@ -1572,9 +1422,8 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
   function syncBodyLock(){
     const introVisible = introOverlay && !introOverlay.classList.contains('hide');
     const noticeVisible = rsvpNoticeModal && rsvpNoticeModal.classList.contains('open');
-    const modalVisible = rsvpModal && rsvpModal.classList.contains('open');
     const directionsVisible = directionsModal && directionsModal.classList.contains('open');
-    document.body.classList.toggle('modal-open', introVisible || noticeVisible || modalVisible || directionsVisible);
+    document.body.classList.toggle('modal-open', introVisible || noticeVisible || directionsVisible);
   }
 
   function openRsvpNotice(){
@@ -1586,19 +1435,6 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
   function closeRsvpNotice(){
     rsvpNoticeModal.classList.remove('open');
     rsvpNoticeModal.setAttribute('aria-hidden', 'true');
-    syncBodyLock();
-  }
-
-  function openRsvpModal(){
-    closeRsvpNotice();
-    rsvpModal.classList.add('open');
-    rsvpModal.setAttribute('aria-hidden', 'false');
-    syncBodyLock();
-  }
-
-  function closeRsvpModal(){
-    rsvpModal.classList.remove('open');
-    rsvpModal.setAttribute('aria-hidden', 'true');
     syncBodyLock();
   }
 
@@ -1620,25 +1456,11 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
     setTimeout(syncBodyLock, 800);
   }
 
-  if(openRsvpModalBtn){
-    openRsvpModalBtn.addEventListener('click', ()=>{
-      // Always show the notice when manually clicked, ignoring "hide today"
-      rsvpNoticeModal.classList.add('open');
-      rsvpNoticeModal.setAttribute('aria-hidden', 'false');
-      syncBodyLock();
-    });
-  }
-  if(confirmRsvpNoticeBtn){
-    confirmRsvpNoticeBtn.addEventListener('click', openRsvpModal);
-  }
   if(dismissRsvpNoticeTodayBtn){
     dismissRsvpNoticeTodayBtn.addEventListener('click', ()=>{
       localStorage.setItem('rsvpNoticeHiddenDate', todayStamp());
       closeRsvpNotice();
     });
-  }
-  if(closeRsvpModalBtn){
-    closeRsvpModalBtn.addEventListener('click', closeRsvpModal);
   }
   const closeRsvpNoticeXBtn = document.getElementById('closeRsvpNoticeX');
   if(closeRsvpNoticeXBtn){
@@ -1647,11 +1469,6 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
   if(rsvpNoticeModal){
     rsvpNoticeModal.addEventListener('click', e=>{
       if(e.target === rsvpNoticeModal) closeRsvpNotice();
-    });
-  }
-  if(rsvpModal){
-    rsvpModal.addEventListener('click', e=>{
-      if(e.target === rsvpModal) closeRsvpModal();
     });
   }
 
@@ -1687,7 +1504,6 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
 
   window.addEventListener('keydown', e=>{
     if(e.key === 'Escape' && rsvpNoticeModal.classList.contains('open')) closeRsvpNotice();
-    if(e.key === 'Escape' && rsvpModal.classList.contains('open')) closeRsvpModal();
     if(e.key === 'Escape' && directionsModal.classList.contains('open')) closeDirectionsModal();
   });
 
@@ -1719,28 +1535,7 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
 
   // countdown
   const target = new Date('2026-12-21T18:00:00');
-  const rsvpDeadline = new Date('2026-12-13T23:59:59');
   const metDate = new Date('2024-12-12T00:00:00');
-
-  function renderRsvpCountdown(now){
-    const el = document.getElementById('rsvpCountdownValue');
-    if(!el) return;
-
-    let diff = rsvpDeadline - now;
-    if(diff <= 0){
-      el.textContent = t('rsvpCountdownEnded');
-      return;
-    }
-
-    const d = Math.floor(diff / 86400000);
-    diff -= d * 86400000;
-    const h = Math.floor(diff / 3600000);
-    diff -= h * 3600000;
-    const m = Math.floor(diff / 60000);
-    diff -= m * 60000;
-    const s = Math.floor(diff / 1000);
-    el.textContent = `${String(d).padStart(2,'0')}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
-  }
 
   function renderSaveDateCalendar(){
     const monthEl = document.getElementById('saveMonth');
@@ -1824,7 +1619,6 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
     if(cdMin) cdMin.textContent = String(m).padStart(2,'0');
     if(cdSec) cdSec.textContent = String(s).padStart(2,'0');
     renderTogetherTime();
-    renderRsvpCountdown(now);
   }
   tick(); setInterval(tick,1000);
 
@@ -1912,56 +1706,6 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
     });
   });
 
-  // side toggle (groom / bride)
-  document.querySelectorAll('[data-side]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      document.querySelectorAll('[data-side]').forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('rsvpSide').value = btn.dataset.side;
-    });
-  });
-
-  // rsvp toggle
-  let attendVal = 'yes';
-  const rsvpGuests = document.getElementById('rsvpGuests');
-  const rsvpGuestCountField = document.getElementById('rsvpGuestCountField');
-  const guestFields = document.getElementById('guestFields');
-  const rsvpDietaryField = document.getElementById('rsvpDietaryField');
-  const rsvpDietary = document.getElementById('rsvpDietary');
-
-  function renderGuestFields(){
-    if(attendVal !== 'yes'){
-      rsvpGuestCountField.style.display = 'none';
-      rsvpGuests.value = '0';
-      guestFields.innerHTML = '';
-      rsvpDietaryField.style.display = 'none';
-      rsvpDietary.value = '';
-      return;
-    }
-
-    rsvpGuestCountField.style.display = '';
-    rsvpDietaryField.style.display = '';
-    const guestCount = Math.min(4, Math.max(0, Number.parseInt(rsvpGuests.value, 10) || 0));
-    guestFields.innerHTML = Array.from({ length: guestCount }, (_, index) => `
-      <div class="field">
-        <label>${t('guestNameLabel').replace('{n}', String(index + 1))}</label>
-        <input type="text" name="guest_${index + 1}_full_name" ${attendVal === 'yes' ? 'required' : ''}>
-      </div>
-    `).join('');
-  }
-
-  document.querySelectorAll('#attendToggle button').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      document.querySelectorAll('#attendToggle button').forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      attendVal = btn.dataset.val;
-      document.getElementById('rsvpAttend').value = attendVal;
-      renderGuestFields();
-    });
-  });
-  rsvpGuests.addEventListener('change', renderGuestFields);
-  renderGuestFields();
-
   // Paste the Google Apps Script web app URL (ends with /exec)
   const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzInQj14Qt4EBV8Tu_-6epqbCn6XfM3kB_tfMUlMIkQIIduOgzhtz2fx1vs-AxzO7zm/exec';
 
@@ -1975,28 +1719,6 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
       throw new Error('Form submission failed');
     }
   }
-
-  // rsvp submit to Google Sheets
-  document.getElementById('rsvpForm').addEventListener('submit', async e=>{
-    e.preventDefault();
-    const form = document.getElementById('rsvpForm');
-    const thanks = document.getElementById('rsvpThanks');
-    const submitBtn = form.querySelector('.submit-btn');
-    submitBtn.disabled = true;
-    submitBtn.textContent = t('sendRsvpLoading');
-    document.getElementById('rsvpAttend').value = attendVal;
-    try{
-      await submitForm(form);
-      form.style.display = 'none';
-      thanks.textContent = t('rsvpSubmitSuccess');
-      thanks.classList.add('show');
-    }catch(_err){
-      thanks.textContent = t('rsvpSubmitError');
-      thanks.classList.add('show');
-      submitBtn.disabled = false;
-      submitBtn.textContent = t('sendRsvp');
-    }
-  });
 
   // guestbook (loaded from the Google Sheet)
   let guestbookEntries = [];
