@@ -206,7 +206,27 @@
       url('assets/images/photos/main.jpg') center/cover no-repeat,
       #141414;
     aspect-ratio:2535/4032;
+    position:relative;
   }
+  .cover-program-btn{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(255,255,255,0.28);
+    border:1px solid rgba(255,255,255,0.7);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    color:#fff;
+    font-family:'ChosunGu',sans-serif;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-decoration:none;
+    text-shadow:0 1px 4px rgba(0,0,0,.35);
+    padding:12px 22px;
+    white-space:nowrap;
+  }
+  .cover-program-btn:hover{ background:rgba(255,255,255,0.45); }
   .cover-mark{
     margin-top:auto;
     padding-top:60px;
@@ -863,7 +883,7 @@
 
   <!-- COVER -->
   <section class="cover">
-    <div class="cover-mark" data-i18n="coverMark">The Wedding Of</div>
+    <a class="cover-program-btn" href="mobile_wedding_program/index.html" data-i18n="viewProgram">예식 프로그램 보기</a>    <div class="cover-mark" data-i18n="coverMark">The Wedding Of</div>
     <div class="scroll-cue" data-i18n-html="scroll">Scroll<span></span></div>
     <div class="cover-date" data-i18n="coverDate">Monday · December 21, 2026 · 6:00 PM</div>
   </section>
