@@ -83,6 +83,28 @@
     -webkit-backdrop-filter:blur(6px);
     padding:5px;
   }
+  .zoom-box{
+    position:absolute;
+    top:58px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:50;
+    display:block;
+    max-width:calc(100% - 32px);
+    background:rgba(255,255,255,0.28);
+    border:1px solid rgba(255,255,255,0.45);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    color:var(--ink);
+    font-family:'ChosunGu',sans-serif;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-align:center;
+    text-decoration:none;
+    padding:9px 14px;
+    white-space:nowrap;
+  }
+  .zoom-box:hover{ background:rgba(255,255,255,0.45); }
   .lang-btn{
     border:none;
     background:transparent;
@@ -837,6 +859,7 @@
       <button type="button" class="lang-btn" data-lang-btn="en">ENG</button>
     </div>
   </div>
+  <a class="zoom-box" href="https://us06web.zoom.us/j/85865340227?pwd=gb4BfpzTamZxhsAVXx08Sb3UjZns5C.1" target="_blank" rel="noopener" data-i18n="joinZoom">Join Zoom for English interpretation</a>
 
   <!-- COVER -->
   <section class="cover">
@@ -1266,6 +1289,7 @@ Bus: Local buses running along Springvale Rd also stop near the hotel.</div>
       introMarried: "We're getting<br>Married!",
       coverDate: '2026년 12월 21일 월요일 · 오후 6:00',
       scroll: '스크롤<span></span>',
+      joinZoom: '영어 통역 Zoom 참여하기',
       invitation: '소중한 분들을 초대합니다.',
       greetingText: '하나님의 사랑으로 만난 두 사람이<br>이제 새로운 가정을 이루는<br>아름다운 약속을 하려 합니다.<br><br>언제나 주위에 사랑을 나누는<br>행복한 가정을 이루도록<br>오셔서 축복해 주시고 지켜봐 주십시오.',
       namesSign: '신랑 - 정창헌<br>신부 - 이채현',
